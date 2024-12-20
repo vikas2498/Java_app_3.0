@@ -9,11 +9,39 @@ trigger:
 pool:
   vmImage: ubuntu-latest
 
-steps:
-- script: echo Hello, world!
-  displayName: 'Run a one-line script'
+stages:
+- stage: Build_Stage
+  jobs:
+  - job: Build_Job
+    steps:
+      - script: echo building your application
 
-- script: |
-    echo Add other tasks to build, test, and deploy your project.
-    echo See https://aka.ms/yaml
-  displayName: 'Run a multi-line script'
+- stage: Test_Stage
+  jobs:
+  - job: Test_job
+    steps:
+     - script: echo testing your application
+
+- stage: Deploy_Stage
+  jobs:
+  - job: Deploy_sandbox
+    steps:
+      - script: echo deploying on sandbox server
+
+- stage: Deploy_DEV
+  jobs:
+  - job: Deploy_Dev
+    steps:
+      - script: echo deploying on devlopment server
+
+- stage: Deploy_QA
+  jobs:
+  - job: Deploy_QA
+    steps:
+      - script: echo deployin on quality server
+
+- stage: Deploy_Prod
+  jobs:
+  - job: Deploy_prod
+    steps:
+      - script: echo deploying on production server
