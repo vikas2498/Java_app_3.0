@@ -16,37 +16,37 @@ stages:
     steps:
       - script: echo building your application
 
-#- stage: Test_Stage
-#  dependsOn: Build_Stage
-#  jobs:
-#  - job: Test_job
-#    steps:
-#     - script: echo testing your application
+- stage: Test_Stage
+  dependsOn: Build_Stage
+  jobs:
+   - job: Test_job
+     steps:
+      - script: echo testing your application
 
-#- stage: Deploy_Sandbox_Stage
-#  dependsOn: Test_Stage
-#  jobs:
-#  - job: Deploy_sandbox_Job
-#    steps:
-#      - script: echo deploying on sandbox server
+- stage: Deploy_Sandbox_Stage
+  dependsOn: Test_Stage
+  jobs:
+  - job: Deploy_sandbox_Job
+    steps:
+      - script: echo deploying on sandbox server
 
-#- stage: Deploy_DEV_Stage
-#  dependsOn: Deploy_Sandbox_Stage
-#  jobs:
-#  - job: Deploy_Dev_Job
-#    steps:
-#      - script: echo deploying on devlopment server
+- stage: Deploy_DEV_Stage
+  dependsOn: Deploy_Sandbox_Stage
+  jobs:
+  - job: Deploy_Dev_Job
+    steps:
+      - script: echo deploying on devlopment server
 
-#- stage: Deploy_QA_Stage
-#  dependsOn: Deploy_DEV_Stage
-#  jobs:
-#  - job: Deploy_QA_Job
-#    steps:
-#      - script: echo deployin on quality server
+- stage: Deploy_QA_Stage
+  dependsOn: Deploy_DEV_Stage
+  jobs:
+  - job: Deploy_QA_Job
+    steps:
+      - script: echo deployin on quality server
 
-#- stage: Deploy_Prod_Stage
-#  dependsOn: Deploy_QA_Stage
-#  jobs:
-#  - job: Deploy_prod_Job
-#    steps:
-#      - script: echo deploying on production server
+- stage: Deploy_Prod_Stage
+  dependsOn: Deploy_QA_Stage
+  jobs:
+  - job: Deploy_prod_Job
+    steps:
+      - script: echo deploying on production server
