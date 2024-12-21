@@ -6,7 +6,7 @@
 trigger:
 - main
 
-pool: AWS_EC2
+pool: AWS_EC22
 
 stages:
 - stage: Build_Stage
