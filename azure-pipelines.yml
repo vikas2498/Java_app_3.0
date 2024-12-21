@@ -13,7 +13,6 @@ stages:
   jobs:
   - job: Build_Job
     steps:
-      - run: /home/ubuntu/azureagent/run.sh
       - script: echo building your application
 
 - stage: Test_Stage
