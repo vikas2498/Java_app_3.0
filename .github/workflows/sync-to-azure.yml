@@ -15,8 +15,9 @@ jobs:
 
     - name: Setup Git
       run: |
-        git config user.name "vikas2498"
-        git config user.email "sharmavikas2498@gmail.com"
+        git remote set-url azure https://sharmavikas1703799@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
+        git config user.name "sharmavikas1703799"
+        git config user.email "sharmavikas1703799@outlook.com"
 
     - name: Add Azure as remote
       run: git remote add azure https://sharmavikas1703799@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
