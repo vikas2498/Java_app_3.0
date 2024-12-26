@@ -19,7 +19,7 @@ terraform {
 provider "azurerm" {
   features {}
 
- 
+ # subscription_id = "add subscription_id"
 }
 
 resource "azurerm_resource_group" "Net-RG"{
