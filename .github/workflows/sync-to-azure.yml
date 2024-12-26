@@ -19,7 +19,7 @@ jobs:
         git config user.email "sharmavikas1703799@outlook.com"
 
     - name: Add Azure as remote
-      run: git remote add azure https://$(AZURE_USERNAME):${{ secrets.AZURE_DEVOPS_PAT }}@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
+      run: git remote add azure https://sharmavikas1703799:${{ secrets.AZURE_DEVOPS_PAT }}@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
 
     - name: Push to Azure Repo
       run: |
