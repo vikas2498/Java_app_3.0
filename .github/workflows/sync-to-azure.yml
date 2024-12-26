@@ -21,8 +21,13 @@ jobs:
     - name: Add Azure as remote
       run: git remote add azure https://sharmavikas1703799:${{ secrets.AZURE_DEVOPS_PAT }}@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
 
+    - name: Fetch changes from Azure
+      run: git fetch azure
+
+    - name: Pull and rebase changes from Azure
+      run: |
+        git pull --rebase azure main || true # Continue if no changes to rebase
+
     - name: Push to Azure Repo
       run: |
-        git fetch azure
-        git pull --rebase azure main
         git push azure main  # Replace with your desired branch
