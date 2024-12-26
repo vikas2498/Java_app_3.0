@@ -23,6 +23,6 @@ jobs:
 
     - name: Push to Azure Repo
       run: |
-        git pull origin main
+        git pull azure main
         git fetch azure
         git push azure main  # Replace with your desired branch
