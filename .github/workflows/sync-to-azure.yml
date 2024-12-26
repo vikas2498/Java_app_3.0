@@ -26,7 +26,7 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull --rebase azure main || (git checkout --ours azure-pipelines.yml && git add azure-pipelines.yml && git rebase --continue) 
+        git pull --rebase azure main
 
 
     - name: Push to Azure Repo
