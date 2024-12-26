@@ -22,12 +22,18 @@ jobs:
       run: git remote add azure https://sharmavikas1703799:${{ secrets.AZURE_DEVOPS_PAT }}@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
 
     - name: Fetch changes from Azure
-      run: git fetch azure --unshallow  # Unshallow the Azure repository to get full history
+
+      run: git fetch azure
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull --rebase azure main   # Pull changes from Azure main and rebase
+        git pull --rebase azure main || true  # Continue even if rebase fails
 
-    - name: Push to Azure Repo 
+    - name: Skip conflicting commit
       run: |
-        git push azure main --force-with-lease  #  Safer than --force
+        git rebase --skip  # Skips the conflicting commit
+
+    - name: Push to Azure Repo
+      run: |
+        git push azure main --force-with-lease  # Safer than --force
+
