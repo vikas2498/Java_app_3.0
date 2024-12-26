@@ -4,10 +4,10 @@
 # https://aka.ms/yaml
 
 trigger:
-- main
+ - main
 
-pool:
-  vmImage: ubuntu-latest
+
+pool: AWS_EC2
 
 stages:
 - stage: Build_Stage
