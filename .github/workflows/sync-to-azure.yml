@@ -26,9 +26,14 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull --rebase azure main || true
+        git pull --rebase azure main || true  # Continue even if rebase fails
 
+    - name: Automatically resolve conflicts by accepting remote (theirs)
+      run: |
+        git checkout --theirs .github/workflows/sync-to-azure.yml
+        git add .github/workflows/sync-to-azure.yml
+        git rebase --continue
 
     - name: Push to Azure Repo
       run: |
-        git push azure main  # Replace with your desired branch
+        git push azure main --force-with-lease  # Safer than --force
