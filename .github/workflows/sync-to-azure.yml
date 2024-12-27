@@ -26,12 +26,13 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull --rebase azure main || true  # Continue even if rebase fails
-
-    - name: Skip conflicting commit
-      run: |
-        git rebase --skip  # Skips the conflicting commit
+        git pull azure main 
 
     - name: Push to Azure Repo
       run: |
+<<<<<<< HEAD
         git push azure main --force-with-lease  # Safer than --force
+=======
+        git push azure main
+
+>>>>>>> de704c58b0ced948635ba856d9a30047d8ed4d60
