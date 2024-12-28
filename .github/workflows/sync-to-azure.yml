@@ -3,36 +3,37 @@ name: Sync to Azure Repo
 on:
   push:
     branches:
-      - main  # Adjust as needed
+      - main  # This can be any branch you want to sync
 
 jobs:
   sync-to-azure:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest  # Runs the job on Ubuntu environment
 
     steps:
     - name: Checkout code from GitHub
-      uses: actions/checkout@v2
+      uses: actions/checkout@v2  # This checks out your GitHub repository
 
-    - name: Setup Git
+    - name: Set up Git
       run: |
         git config --global user.name "vikas2498"
         git config --global user.email "sharmavikas2498@gmail.com"
-        # git config --global pull.rebase false  # Add this line to merge by default
 
-    - name: Add Azure as remote
+    - name: Add Azure as a remote repository
       run: git remote add azure https://sharmavikas1703799:${{ secrets.AZURE_DEVOPS_PAT }}@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
+      # Use your Azure DevOps repository URL and PAT secret from GitHub secrets
 
-    #- name: Fetch changes from Azure
-     # run: git fetch azure
+    - name: Fetch changes from Azure Repo
+      run: git fetch azure
 
     - name: Pull and rebase changes from Azure
       run: |
         git pull azure main --allow-unrelated-histories --rebase || true  # Continue even if rebase fails
 
-    #- name: Skip conflicting commit
-     # run: |
-      #  git rebase --skip  # Skips the conflicting commit
+    - name: Resolve Conflicts (if any)
+      run: |
+        git add .github/workflows/sync-to-azure.yml  # Add the resolved file
+        git rebase --continue
 
     - name: Push to Azure Repo
       run: |
-        git push azure main # Safer than --force
+        git push azure main  # Push to Azure DevOps repo
