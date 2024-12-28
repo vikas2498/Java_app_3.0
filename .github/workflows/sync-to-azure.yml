@@ -27,13 +27,7 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull azure main --allow-unrelated-histories --rebase || true  # Continue even if rebase fails
-
-    - name: Resolve Conflicts (if any)
-      run: |
-        git add .github/workflows/sync-to-azure.yml  # Add the resolved file
-        git commit -m "Resolved merge conflict in sync-to-azure.yml"
-        git rebase --continue 
+        git pull azure main
 
     - name: Push to Azure Repo
       run: |
