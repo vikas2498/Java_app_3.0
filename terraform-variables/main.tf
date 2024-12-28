@@ -5,9 +5,7 @@ terraform {
     storage_account_name = "devtfstatestgacc"
     container_name       = "devtfstatestgacc-cont"
   }
-}
 
-terraform {
   required_providers {
     azurerm = {
       source = "hashicorp/azurerm"
