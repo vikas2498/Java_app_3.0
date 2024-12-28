@@ -6,13 +6,14 @@ terraform {
     container_name       = "devtfstatestgacc-cont"
   }
 
-  required_providers {
+}
+
+required_providers {
     azurerm = {
       source = "hashicorp/azurerm"
       version = "4.14.0"
     }
   }
-}
 
 provider "azurerm" {
   features {}
