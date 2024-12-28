@@ -29,10 +29,13 @@ jobs:
       run: |
 <<<<<<< HEAD
 <<<<<<< HEAD
+<<<<<<< HEAD
         git pull azure main
 =======
 =======
 >>>>>>> 020ef68 (added readme file to multi-env)
+=======
+>>>>>>> ed31bd8 (uncommented resolve conflict steps)
         git pull azure main --allow-unrelated-histories --rebase || true  # Continue even if rebase fails
 
     - name: Resolve Conflicts (if any)
@@ -41,9 +44,12 @@ jobs:
         git commit -m "Resolved merge conflict in sync-to-azure.yml again"
         git rebase --continue 
 <<<<<<< HEAD
+<<<<<<< HEAD
 >>>>>>> dace02d (added resolve conflict steps)
 =======
 >>>>>>> 020ef68 (added readme file to multi-env)
+=======
+>>>>>>> ed31bd8 (uncommented resolve conflict steps)
 
     - name: Push to Azure Repo
       run: |
