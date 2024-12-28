@@ -32,7 +32,7 @@ jobs:
     - name: Resolve Conflicts (if any)
       run: |
         git add .github/workflows/sync-to-azure.yml  # Add the resolved file
-        git rebase --continue
+        git rebase --continue -m "Resolved merge conflict in sync-to-azure.yml"
 
     - name: Push to Azure Repo
       run: |
