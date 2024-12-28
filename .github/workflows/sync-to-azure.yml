@@ -17,7 +17,7 @@ jobs:
       run: |
         git config --global user.name "vikas2498"
         git config --global user.email "sharmavikas2498@gmail.com"
-        git config --global pull.rebase false  # Add this line to merge by default
+        # git config --global pull.rebase false  # Add this line to merge by default
 
     - name: Add Azure as remote
       run: git remote add azure https://sharmavikas1703799:${{ secrets.AZURE_DEVOPS_PAT }}@dev.azure.com/sharmavikas1703799/IAC/_git/IAC
@@ -27,7 +27,7 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull azure main # Continue even if rebase fails
+        git pull azure main --allow-unrelated-histories --rebase || true  # Continue even if rebase fails
 
     #- name: Skip conflicting commit
      # run: |
