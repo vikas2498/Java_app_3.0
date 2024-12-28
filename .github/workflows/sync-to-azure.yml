@@ -27,7 +27,7 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull azure main
+        git pull azure main # pull from azure repo
 
     - name: Push to Azure Repo
       run: |
