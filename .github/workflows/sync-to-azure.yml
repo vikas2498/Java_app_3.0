@@ -27,7 +27,7 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull azure main --allow-unrelated-histories --rebase || true  # Continue even if rebase fails
+        git pull azure main --rebase  -X theirs  # Automatically resolve conflicts by choosing Azure's version
 
     - name: Resolve Conflicts (if any)
       run: |
