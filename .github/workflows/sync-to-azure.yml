@@ -27,7 +27,7 @@ jobs:
 
     - name: Pull and rebase changes from Azure
       run: |
-        git pull azure main --rebase  -X ours || true  # Automatically resolve conflicts by choosing Azure's version
+        git pull azure main --rebase  -X theirs || true  # Automatically resolve conflicts by choosing Azure's version
 
     - name: Push to Azure Repo
       run: |
